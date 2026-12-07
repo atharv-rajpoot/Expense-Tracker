@@ -184,16 +184,6 @@ This project is licensed under the MIT License.
 [![GitHub](https://img.shields.io/badge/GitHub-atharv--rajpoot-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/atharv-rajpoot)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/atharv-rajpoot/)
 
-![Built with Curiosity](https://img.shields.io/badge/Built%20with-Curiosity%20%E2%9A%A1-orange?style=for-the-badge)
 
 *Learning, experimenting, and building one project at a time.*
-
-
-
-<p align="center">
-  **FinMate**
-  <br>
-  Personal finance, made clearer.
-  <br><br>
-  Built with curiosity, consistency, and a little bit of code.
-</p>
+*Built with curiosity, consistency, and a little bit of code.*
