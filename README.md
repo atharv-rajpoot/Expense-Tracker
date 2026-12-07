@@ -186,4 +186,5 @@ This project is licensed under the MIT License.
 
 
 *Learning, experimenting, and building one project at a time.*
+
 *Built with curiosity, consistency, and a little bit of code.*
