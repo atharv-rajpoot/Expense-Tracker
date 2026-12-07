@@ -1,0 +1,53 @@
+@media (max-width: 1100px) {
+  .metric-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .page-content { padding-left: 28px; padding-right: 28px; }
+  .topbar { padding-left: 28px; padding-right: 28px; }
+}
+@media (max-width: 760px) {
+  .sidebar { transform: translateX(-100%); transition: transform .22s ease; width: 270px; box-shadow: var(--shadow); }
+  body.nav-open .sidebar { transform: translateX(0); }
+  .mobile-scrim { position: fixed; inset: 0; z-index: 15; background: rgba(0,0,0,.42); }
+  body.nav-open .mobile-scrim { display: block; }
+  .main-area { margin-left: 0; }
+  .menu-button { display: grid; }
+  .topbar { height: 66px; padding: 0 17px; gap: 12px; }
+  .breadcrumb { margin-right: auto; }
+  .today-label { display: none; }
+  .topbar-actions { gap: 9px; }
+  .page-content { padding: 27px 17px 20px; }
+  .page-intro { align-items: flex-start; }
+  h1 { font-size: 25px; }
+  .welcome-panel { padding: 25px 22px; min-height: 190px; }
+  .welcome-panel h2 { font-size: 25px; }
+  .welcome-orbit { opacity: .45; position: absolute; right: -45px; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .metric-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .metric-card { padding: 13px; min-height: 112px; }
+  .metric-card strong { font-size: 18px; }
+  .metric-top { font-size: 10px; }
+  .page-intro { flex-direction: column; }
+  .page-intro .primary-button { width: 100%; }
+  .section-heading { align-items: flex-start; }
+  .period-chip { white-space: nowrap; }
+  .panel { padding: 15px; }
+  .app-footer { gap: 10px; flex-wrap: wrap; }
+}
+@media (max-width: 1050px) {
+  .transaction-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .search-field { grid-column: span 2; }
+}
+@media (max-width: 760px) {
+  .transaction-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 11px; }
+  .search-field { grid-column: 1 / -1; }
+  .transaction-list-heading { align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .form-grid, .cashback-grid { grid-template-columns: 1fr; }
+  .field-wide { grid-column: auto; }
+  .form-actions { flex-direction: column-reverse; }
+  .form-actions button { width: 100%; }
+  .transaction-filters { grid-template-columns: 1fr 1fr; }
+  .clear-filter-button { grid-column: 1 / -1; }
+}
