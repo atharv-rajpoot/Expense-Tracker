@@ -1,595 +1,568 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en" data-theme="dark">
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Student Expense Tracker</title>
-
-    <!-- Google Font -->
+    <meta name="description" content="FinMate personal finance tracker">
+    <link rel="icon" type="image/png" href="assets/finmate-icon.png">
+    <title>FinMate | Personal Finance</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/utils.js" defer></script>
+    <script src="js/transactions.js" defer></script>
+    <script src="js/history.js" defer></script>
+    <script src="js/recurring.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
     <div class="app-shell">
-
-        <!-- ================= SIDEBAR ================= -->
-        <aside class="sidebar" id="sidebar">
-
-            <div class="brand">
-                <div class="brand-icon">◈</div>
-
-                <div class="brand-name">
-                    Student<br>
-                    Expense Tracker
-                </div>
-            </div>
-
-            <nav class="nav-menu">
-
-                <button class="nav-item active" data-page="Dashboard">
-                    <span class="nav-icon">⌂</span>
-                    Dashboard
-                </button>
-
-                <button class="nav-item" data-page="Transactions">
-                    <span class="nav-icon">⇄</span>
-                    Transactions
-                </button>
-
-                <button class="nav-item" data-page="Categories">
-                    <span class="nav-icon">◇</span>
-                    Categories
-                </button>
-
-                <button class="nav-item" data-page="Reports">
-                    <span class="nav-icon">▥</span>
-                    Reports
-                </button>
-
-                <button class="nav-item" data-page="Settings">
-                    <span class="nav-icon">⚙</span>
-                    Settings
-                </button>
-
-            </nav>
-
-            <div class="sidebar-footer">
-
-                <div class="graduation-icon">♧</div>
-
-                <p>
-                    Manage your money<br>
-                    Track your spending<br>
-                    Build better habits
-                </p>
-
-            </div>
-
-            <div class="sidebar-art"></div>
-
-        </aside>
-
-
-        <!-- ================= MAIN CONTENT ================= -->
-        <main class="main-content">
-
-            <!-- HEADER -->
-            <header class="page-header">
-
-                <button class="mobile-menu" id="mobileMenu">
-                    ☰
-                </button>
-
-                <div class="heading">
-
-                    <h1>Student Expense Tracker</h1>
-
-                    <p>
-                        Track income, expenses, investments and savings in one place
-                    </p>
-
-                </div>
-
-                <div class="date-controls">
-
-                    <label class="select-control">
-
-                        <span>▣</span>
-                        <span>Year:</span>
-
-                        <select id="yearSelect" aria-label="Select year">
-                        </select>
-
-                        <span class="chevron">⌄</span>
-
-                    </label>
-
-
-                    <label class="select-control">
-
-                        <span>▣</span>
-                        <span>Month:</span>
-
-                        <select id="monthSelect" aria-label="Select month">
-                        </select>
-
-                        <span class="chevron">⌄</span>
-
-                    </label>
-
-
-                    <button class="all-year-btn" id="allYearBtn">
-                        ▣ &nbsp; All Year
-                    </button>
-
-                </div>
-
-            </header>
-
-
-            <!-- ================= SUMMARY CARDS ================= -->
-            <section class="summary-grid" id="summaryCards">
-
-                <!-- Income -->
-                <article class="summary-card income-card">
-
-                    <div class="card-top">
-                        <span class="card-icon">↑</span>
-                        <span class="card-label">Total Income</span>
-                    </div>
-
-                    <strong id="totalIncome">₹ 12,500</strong>
-
-                    <div class="wave"></div>
-
-                </article>
-
-
-                <!-- Expense -->
-                <article class="summary-card expense-card">
-
-                    <div class="card-top">
-                        <span class="card-icon">↓</span>
-                        <span class="card-label">Total Expense</span>
-                    </div>
-
-                    <strong id="totalExpense">₹ 7,340</strong>
-
-                    <div class="wave"></div>
-
-                </article>
-
-
-                <!-- Cashback -->
-                <article class="summary-card cashback-card">
-
-                    <div class="card-top">
-                        <span class="card-icon">▱</span>
-                        <span class="card-label">Cashback</span>
-                    </div>
-
-                    <strong id="cashback">₹ 320</strong>
-
-                    <div class="wave"></div>
-
-                </article>
-
-
-                <!-- Balance -->
-                <article class="summary-card balance-card">
-
-                    <div class="card-top">
-                        <span class="card-icon">▣</span>
-                        <span class="card-label">Remaining Balance</span>
-                    </div>
-
-                    <strong id="balance">₹ 5,160</strong>
-
-                    <div class="wave"></div>
-
-                </article>
-
-
-                <!-- Daily Average -->
-                <article class="summary-card daily-card">
-
-                    <div class="card-top">
-                        <span class="card-icon">↗</span>
-                        <span class="card-label">Daily Avg. Spending</span>
-                    </div>
-
-                    <strong id="dailyAverage">₹ 245</strong>
-
-                    <div class="wave"></div>
-
-                </article>
-
-
-                <!-- Savings -->
-                <article class="summary-card savings-card">
-
-                    <div class="card-top">
-                        <span class="card-icon">♧</span>
-                        <span class="card-label">Savings</span>
-                    </div>
-
-                    <strong id="savings">₹ 5,160</strong>
-
-                    <div class="wave"></div>
-
-                </article>
-
-            </section>
-
-
-            <!-- ================= ANALYTICS ================= -->
-            <section class="analytics-grid">
-
-
-                <!-- EXPENSE CATEGORY -->
-                <article class="panel category-panel">
-
-                    <div class="panel-title">
-
-                        <h2>Expense by Category</h2>
-
-                        <button class="info-button" title="Category breakdown">
-                            i
-                        </button>
-
-                    </div>
-
-
-                    <div class="category-content">
-
-                        <div class="donut-wrap">
-
-                            <canvas id="categoryChart"></canvas>
-
-                            <div class="donut-center">
-
-                                <strong id="donutTotal">₹ 7,340</strong>
-
-                                <span>Total Expense</span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="category-legend" id="categoryLegend">
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- SPENDING INSIGHTS -->
-                <article class="panel insights-panel">
-
-                    <div class="panel-title">
-                        <h2>Spending Insights</h2>
-                    </div>
-
-
-                    <!-- Highest Spending Category -->
-                    <div class="insight-box purple-insight">
-
-                        <div class="insight-icon">🏆</div>
-
-                        <div>
-
-                            <span>Highest Spending Category</span>
-
-                            <strong id="highestCategory">
-                                Food (₹ 2,200)
-                            </strong>
-
-                            <small id="highestPercent">
-                                30.0% of total expense
-                            </small>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Transaction Count -->
-                    <div class="insight-box blue-insight">
-
-                        <div class="insight-icon">▦</div>
-
-                        <div>
-
-                            <span>Total Transactions</span>
-
-                            <strong id="transactionCount">
-                                28
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- INCOME VS EXPENSE -->
-                <article class="panel comparison-panel">
-
-                    <div class="panel-title">
-
-                        <h2>Income vs Expense</h2>
-
-                        <button class="info-button" title="Income and expenses">
-                            i
-                        </button>
-
-                    </div>
-
-
-                    <div class="comparison-legend">
-
-                        <span>
-                            <i class="legend-dot income-dot"></i>
-                            Income
-                        </span>
-
-                        <span>
-                            <i class="legend-dot expense-dot"></i>
-                            Expense
-                        </span>
-
-                    </div>
-
-
-                    <div class="comparison-chart-wrap">
-
-                        <canvas id="incomeExpenseChart"></canvas>
-
-                    </div>
-
-                </article>
-
-            </section>
-
-
-            <!-- ================= RECENT TRANSACTIONS ================= -->
-            <section class="panel transactions-panel">
-
-                <div class="transactions-heading">
-
-                    <h2>Recent Transactions</h2>
-
-                    <button class="add-transaction-btn" id="addTransactionBtn">
-
-                        <span>＋</span>
-
-                        Add Transaction
-
-                    </button>
-
-                </div>
-
-
-                <!-- TABLE -->
-                <div class="table-wrap">
-
-                    <table>
-
-                        <thead>
-
-                            <tr>
-                                <th>Date</th>
-                                <th>Type</th>
-                                <th>Category</th>
-                                <th>Description</th>
-                                <th>Payment Mode</th>
-                                <th>Amount</th>
-                                <th>Actions</th>
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody id="transactionRows">
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-
-                <!-- EMPTY STATE -->
-                <div class="empty-state hidden" id="emptyState">
-
-                    <div class="empty-icon">▤</div>
-
-                    <h3>No transactions yet</h3>
-
-                    <p>
-                        Add your first transaction to start tracking your finances.
-                    </p>
-
-                    <button class="add-transaction-btn" id="emptyAddBtn">
-                        ＋ Add Transaction
-                    </button>
-
-                </div>
-
-            </section>
-
-        </main>
-
-    </div>
-
-
-    <!-- ================= ADD TRANSACTION MODAL ================= -->
-    <div class="modal-backdrop hidden" id="transactionModal">
-
-        <div class="modal">
-
-            <div class="modal-header">
-
-                <h2>Add Transaction</h2>
-
-                <button class="modal-close" id="closeModal">
-                    ×
-                </button>
-
-            </div>
-
-
-            <form id="transactionForm">
-
-
-                <!-- Transaction Type -->
-                <div class="type-toggle">
-
-                    <button type="button" class="selected" data-type="expense">
-                        Expense
-                    </button>
-
-                    <button type="button" data-type="income">
-                        Income
-                    </button>
-
-                </div>
-
-
-                <input
-                    type="hidden"
-                    id="transactionType"
-                    value="expense"
-                >
-
-
-                <!-- Amount -->
-                <label>
-
-                    Amount (₹)
-
-                    <input
-                        type="number"
-                        id="amountInput"
-                        min="1"
-                        step="1"
-                        required
-                        placeholder="0"
-                    >
-
-                </label>
-
-
-                <!-- Category and Date -->
-                <div class="form-row">
-
-                    <label>
-
-                        Category
-
-                        <select id="categoryInput" required>
-                        </select>
-
-                    </label>
-
-
-                    <label>
-
-                        Date
-
-                        <input
-                            type="date"
-                            id="dateInput"
-                            required
-                        >
-
-                    </label>
-
-                </div>
-
-
-                <!-- Description -->
-                <label>
-
-                    Description
-
-                    <input
-                        type="text"
-                        id="descriptionInput"
-                        placeholder="e.g. Lunch at college"
-                        required
-                    >
-
-                </label>
-
-
-                <!-- Payment Method -->
-                <label>
-
-                    Payment Method
-
-                    <select id="paymentInput">
-
-                        <option>UPI</option>
-                        <option>Cash</option>
-                        <option>Debit Card</option>
-                        <option>Credit Card</option>
-                        <option>Bank Transfer</option>
-
-                    </select>
-
-                </label>
-
-
-                <!-- Buttons -->
-                <div class="modal-actions">
-
-                    <button
-                        type="button"
-                        class="secondary-btn"
-                        id="cancelModal"
-                    >
-                        Cancel
-                    </button>
-
-
-                    <button
-                        type="submit"
-                        class="add-transaction-btn"
-                    >
-                        Save Transaction
-                    </button>
-
-                </div>
-
-            </form>
-
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#dashboard" aria-label="FinMate dashboard">
+          <img
+            class="brand-mark"
+            src="assets/finmate-icon.png"
+            alt=""
+          >
+          <span class="brand-name">FinMate</span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</a>
+          <a class="nav-link" href="#transactions" data-page="transactions"><span class="nav-icon">⇄</span>Transactions</a>
+          <a class="nav-link" href="#history" data-page="history"><span class="nav-icon">▥</span>Spending History</a>
+          <a class="nav-link" href="#recurring" data-page="recurring"><span class="nav-icon">⟳</span>Recurring</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a class="nav-link" href="#settings" data-page="settings"><span class="nav-icon">⚙</span>Settings</a>
+          <div class="sidebar-note">
+            <span class="note-dot"></span>
+            <div><strong>Your finances, clearly.</strong><small>Private local workspace</small></div>
+          </div>
         </div>
+      </aside>
 
+      <main class="main-area">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="pageHeading">Dashboard</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="todayLabel"></span>
+            <button 
+              class="theme-switch"
+              id="themeToggle"
+              type="button"
+              role="switch"
+              aria-label="Switch theme"
+              aria-checked="true"
+              title="Toggle theme"
+            >
+              <span class="theme-switch-icon sun">☀</span>
+              <span class="theme-switch-icon moon">☾</span>
+              <span class="theme-switch-thumb"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-view active" id="page-dashboard" data-view="dashboard">
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">OVERVIEW</p>
+                <h1>Dashboard</h1>
+                <p class="muted">Your financial picture, all in one place.</p>
+              </div>
+              <button class="primary-button" id="quickAddButton">＋ Add transaction</button>
+            </div>
+            <div class="section-heading">
+              <div>
+                <h2>Financial snapshot</h2>
+                <p class="muted">Your totals will appear here as you record activity.</p>
+              </div><span class="period-chip">All time</span>
+            </div>
+            <div class="metric-grid">
+              <article class="metric-card">
+                <div class="metric-top"><span>Total income</span><span class="metric-icon income-icon">↗</span></div><strong id="totalIncome">₹0.00</strong><small class="muted">Money received</small>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span>Total spent</span><span class="metric-icon expense-icon">↘</span></div><strong id="totalExpenses">₹0.00</strong><small class="muted">Money spent</small>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span>Remaining balance</span><span class="metric-icon balance-icon">◈</span></div><strong id="remainingBalance">₹0.00</strong><small class="muted">Opening balance + net activity</small>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span>Cashback earned</span><span class="metric-icon cashback-icon">✦</span></div><strong id="cashbackEarned">₹0.00</strong><small class="muted">Credited cashback</small>
+              </article>
+            </div>
+            <div class="dashboard-grid">
+              <article class="panel chart-placeholder">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Expense breakdown</h3>
+                    <p class="muted">Spending by category</p>
+                  </div>
+                </div>
+                <div class="chart-container">
+                  <div class="empty-chart" id="expenseChartEmpty">
+                    <div class="empty-ring"><span>₹</span></div><strong>No spending data yet</strong>
+                    <p>Add an expense to see your category breakdown.</p>
+                  </div><canvas id="expenseChart" aria-label="Expense breakdown by category" role="img" hidden></canvas>
+                </div>
+              </article>
+              <article class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Spending insights</h3>
+                    <p class="muted">A quick look at your activity</p>
+                  </div>
+                </div>
+                <div class="insight-list">
+                  <div><span>Daily average</span><strong id="dailyAverage">₹0.00</strong></div>
+                  <div><span>Transactions</span><strong id="transactionCount">0</strong></div>
+                  <div><span>Top category</span><strong id="topCategory">—</strong></div>
+                </div>
+              </article>
+            </div>
+            <article class="panel recent-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Recent transactions</h3>
+                  <p class="muted">Your latest five records</p>
+                </div><a class="text-link" href="#transactions">View all →</a>
+              </div>
+              <div class="empty-state" id="recentEmpty">No transactions yet. Your latest activity will appear here.</div>
+            </article>
+          </section>
+
+          <section class="page-view" id="page-transactions" data-view="transactions">
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">ACTIVITY</p>
+                <h1>Transactions</h1>
+                <p class="muted">Review and manage your income and expenses.</p>
+              </div><button class="primary-button" id="transactionsAddButton">＋ Add transaction</button>
+            </div>
+            <article class="panel transaction-form-panel" id="transactionFormPanel" hidden>
+              <div class="panel-heading">
+                <div>
+                  <h3 id="transactionFormTitle">Add transaction</h3>
+                  <p class="muted">Record an income or expense. Amounts are stored precisely in paise.</p>
+                </div>
+              </div>
+              <form id="transactionForm" class="transaction-form" novalidate>
+                <div class="form-grid">
+                  <label class="field"><span>Transaction type</span><select id="transactionType" required>
+                      <option value="expense">Expense</option>
+                      <option value="income">Income</option>
+                    </select></label>
+                  <label class="field"><span>Date</span><input id="transactionDate" type="date" required></label>
+                  <label class="field"><span id="transactionCategoryLabel">Expense category</span><select id="transactionCategory" required></select></label>
+                  <label class="field"><span>Amount (INR)</span><input id="transactionAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
+                  <label class="field"><span>Payment mode</span><select id="transactionPaymentMode" required></select></label>
+                  <label class="field"><span>Payment provider / account</span><input id="transactionProvider" type="text" maxlength="60" placeholder="e.g. Google Pay, HDFC Bank"></label>
+                  <label class="field field-wide"><span>Description <small>(optional)</small></span><input id="transactionDescription" type="text" maxlength="120" placeholder="What was this transaction for? (optional)"></label>
+                  <div class="field field-wide cashback-fields" id="cashbackFields">
+                    <div class="form-grid cashback-grid">
+                      <label class="field"><span>Cashback (INR, optional)</span><input id="transactionCashback" type="number" min="0" step="0.01" inputmode="decimal" value="0.00"></label>
+                      <label class="field"><span>Cashback status</span><select id="transactionCashbackStatus">
+                          <option value="credited">Credited</option>
+                          <option value="pending">Pending</option>
+                        </select></label>
+                    </div>
+                  </div>
+                </div>
+                <p id="transactionFormMessage" class="form-message" role="status" aria-live="polite"></p>
+                <div class="form-actions"><button class="secondary-button" id="transactionCancelButton" type="button">Cancel</button><button class="primary-button" id="transactionSaveButton" type="submit">Save transaction</button></div>
+              </form>
+            </article>
+            <article class="panel transaction-list-panel">
+              <div class="panel-heading transaction-list-heading">
+                <div>
+                  <h3>All transactions</h3>
+                  <p class="muted">Search, filter, edit or remove your records.</p>
+                </div><span class="result-count" id="transactionResultCount">0 transactions</span>
+              </div>
+              <div class="transaction-filters">
+                <label class="field search-field"><span>Search</span><input id="transactionSearch" type="search" placeholder="Description, provider, category..."></label>
+                <label class="field"><span>Type</span><select id="transactionTypeFilter">
+                    <option value="">All types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                  </select></label>
+                <label class="field"><span>Category</span><select id="transactionCategoryFilter"></select></label>
+                <label class="field"><span>Payment mode</span><select id="transactionModeFilter"></select></label>
+                <label class="field"><span>Provider</span><select id="transactionProviderFilter">
+                    <option value="">All providers</option>
+                  </select></label>
+                <label class="field"><span>From date</span><input id="transactionDateFrom" type="date"></label>
+                <label class="field"><span>To date</span><input id="transactionDateTo" type="date"></label>
+                <button type="button" class="secondary-button clear-filter-button" id="transactionClearFilters">Clear filters</button>
+              </div>
+              <div class="table-wrap">
+                <table class="transactions-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Type</th>
+                      <th>Category</th>
+                      <th>Description</th>
+                      <th>Amount</th>
+                      <th>Payment mode</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactionsTableBody">
+                    <tr>
+                      <td colspan="7" class="table-empty">No transactions yet.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+
+          <section class="page-view" id="page-history" data-view="history">
+
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">TRENDS</p>
+                <h1>Spending History</h1>
+                <p class="muted">
+                  Understand how your spending changes over time.
+                </p>
+              </div>
+
+              <label class="history-year-control">
+                <span>Year</span>
+                <select id="historyYear" class="select-control" aria-label="Select spending history year">
+                </select>
+              </label>
+            </div>
+
+            <div class="history-metric-grid">
+
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>Total expenses</span>
+                  <span class="metric-icon expense-icon">↘</span>
+                </div>
+                <strong id="historyYearTotal">₹0.00</strong>
+                <small class="muted">Selected year</small>
+              </article>
+
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>Highest month</span>
+                  <span class="metric-icon expense-icon">↑</span>
+                </div>
+                <strong id="historyHighestMonth">—</strong>
+                <small class="muted" id="historyHighestAmount">
+                  No expenses
+                </small>
+              </article>
+
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>Lowest month</span>
+                  <span class="metric-icon income-icon">↓</span>
+                </div>
+                <strong id="historyLowestMonth">—</strong>
+                <small class="muted" id="historyLowestAmount">
+                  No expenses
+                </small>
+              </article>
+
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>Expense transactions</span>
+                  <span class="metric-icon balance-icon">#</span>
+                </div>
+                <strong id="historyTransactionCount">0</strong>
+                <small class="muted">Selected year</small>
+              </article>
+
+            </div>
+
+            <article class="panel history-chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Monthly spending</h3>
+                  <p class="muted">
+                    Expense totals across the selected year
+                  </p>
+                </div>
+              </div>
+
+              <div class="history-chart-wrap">
+
+                <div class="empty-chart" id="historyChartEmpty">
+                  <div class="empty-ring"><span>₹</span></div>
+                  <strong>No expenses for this year</strong>
+                  <p>
+                    Add expense transactions to build your spending history.
+                  </p>
+                </div>
+
+                <canvas id="monthlySpendingChart" aria-label="Monthly expenses bar chart" role="img" hidden>
+                </canvas>
+
+              </div>
+            </article>
+
+            <article class="panel history-table-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Monthly breakdown</h3>
+                  <p class="muted">
+                    January to December, including months with no spending
+                  </p>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="transactions-table history-table">
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Transactions</th>
+                      <th>Top category</th>
+                      <th>Total expenses</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="historyMonthlyBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+          </section>
+
+
+          <section class="page-view" id="page-recurring" data-view="recurring">
+
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">AUTOMATE</p>
+                <h1>Recurring Transactions</h1>
+                <p class="muted">
+                  Manage payments and income that repeat automatically.
+                </p>
+              </div>
+
+              <button class="primary-button" id="recurringAddButton">
+                ＋ Add schedule
+              </button>
+            </div>
+
+            <!-- Add / Edit Recurring Schedule -->
+            <article class="panel" id="recurringFormPanel" hidden>
+
+              <div class="panel-heading">
+                <div>
+                  <h3 id="recurringFormTitle">Add recurring schedule</h3>
+                  <p class="muted">
+                    Set up a transaction that repeats automatically.
+                  </p>
+                </div>
+              </div>
+
+              <form id="recurringForm" class="transaction-form" novalidate>
+
+                <div class="form-grid">
+
+                  <label class="field">
+                    <span>Transaction type</span>
+                    <select id="recurringType" required>
+                      <option value="expense">Expense</option>
+                      <option value="income">Income</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="recurringCategory" required></select>
+                  </label>
+
+                  <label class="field">
+                    <span>Amount (INR)</span>
+                    <input
+                      id="recurringAmount"
+                      type="number"
+                      min="0.01"
+                      step="0.01"
+                      placeholder="0.00"
+                      required
+                    >
+                  </label>
+
+                  <label class="field">
+                    <span>Frequency</span>
+                    <select id="recurringFrequency" required>
+                      <option value="daily">Daily</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="monthly" selected>Monthly</option>
+                      <option value="yearly">Yearly</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>First due date</span>
+                    <input id="recurringStartDate" type="date" required>
+                  </label>
+
+                  <label class="field">
+                    <span>End date (optional)</span>
+                    <input id="recurringEndDate" type="date">
+                  </label>
+
+                  <label class="field">
+                    <span>Payment mode</span>
+                    <select id="recurringPaymentMode" required></select>
+                  </label>
+
+                  <label class="field">
+                    <span>Payment provider / account</span>
+                    <input
+                      id="recurringProvider"
+                      type="text"
+                      maxlength="60"
+                      placeholder="e.g. Google Pay"
+                    >
+                  </label>
+
+                  <label class="field field-wide">
+                    <span>Description</span>
+                    <input
+                      id="recurringDescription"
+                      type="text"
+                      maxlength="120"
+                      placeholder="e.g. Monthly subscription"
+                    >
+                  </label>
+
+                </div>
+
+                <p
+                  id="recurringFormMessage"
+                  class="form-message"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="secondary-button"
+                    id="recurringCancelButton"
+                  >
+                    Cancel
+                  </button>
+
+                  <button type="submit" class="primary-button" id="recurringSaveButton">
+                    Save schedule
+                  </button>
+                </div>
+
+              </form>
+            </article>
+
+            <!-- Recurring Schedule List -->
+            <article class="panel transaction-list-panel">
+
+              <div class="panel-heading">
+                <div>
+                  <h3>Your schedules</h3>
+                  <p class="muted">
+                    Manage your automatically generated transactions.
+                  </p>
+                </div>
+
+                <span class="result-count" id="recurringCount">
+                  0 schedules
+                </span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="transactions-table">
+
+                  <thead>
+                    <tr>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Amount</th>
+                      <th>Frequency</th>
+                      <th>Next due</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="recurringTableBody">
+                    <tr>
+                      <td colspan="7" class="table-empty">
+                        No recurring schedules yet.
+                      </td>
+                    </tr>
+                  </tbody>
+
+                </table>
+              </div>
+
+            </article>
+
+          </section>
+
+          <section class="page-view" id="page-settings" data-view="settings">
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">PREFERENCES</p>
+                <h1>Settings</h1>
+                <p class="muted">Manage how FinMate looks and stores your data.</p>
+              </div>
+            </div>
+            <article class="panel settings-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Appearance</h3>
+                  <p class="muted">Choose a theme for your workspace.</p>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div><strong>Color theme</strong>
+                  <p class="muted">Your choice is saved in this browser.</p>
+                </div><select id="themeSelect" class="select-control">
+                  <option value="dark">Dark</option>
+                  <option value="light">Light</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div><strong>Storage status</strong>
+                  <p class="muted">Your data is stored locally in this browser.</p>
+                </div><span class="status-pill"><span class="note-dot"></span> Local only</span>
+              </div>
+              <div class="setting-row">
+                <div><strong>Application data</strong>
+                  <p class="muted">Current local data version.</p>
+                </div><span class="muted">Schema v1</span>
+              </div>
+            </article>
+          </section>
+
+          <footer class="app-footer"><span>FinMate</span><span>Personal finance, made clearer.</span></footer>
+        </div>
+      </main>
     </div>
-
-
-    <!-- ================= JAVASCRIPT ================= -->
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- Main JavaScript -->
-    <script src="js/app.js"></script>
-
-</body>
+    <div class="mobile-scrim" id="mobileScrim"></div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.FinMateApp) window.FinMateApp.init();
+      });
+    </script>
+  </body>
 </html>
